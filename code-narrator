@@ -1,0 +1,21 @@
+#!/bin/python3
+import sys
+from pathlib import Path
+
+def mix_files(output_file: str, *input_files: str):
+    with open(output_file, 'w') as out:
+        for file_path in input_files:
+            path = Path(file_path)
+            if not path.exists() or not path.suffix == '.py':
+                print(f"Skipping invalid file: {file_path}")
+                continue
+            out.write(f"--{path.name}--\n")
+            out.write(path.read_text())
+            out.write("\n\n")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("Usage: python mix_files.py output_file.py input1.py input2.py ...")
+    else:
+        mix_files(sys.argv[1], *sys.argv[2:])
+

@@ -1,0 +1,59 @@
+#!/bin/python3
+import sys
+
+default_ports = {
+    "HTTP": 80,
+    "HTTPS": 443,
+    "FTP": 21,
+    "SFTP": 22,
+    "SSH": 22,
+    "Telnet": 23,
+    "SMTP": 25,
+    "DNS": 53,
+    "DHCP": 67,
+    "TFTP": 69,
+    "POP3": 110,
+    "NTP": 123,
+    "IMAP": 143,
+    "SNMP": 161,
+    "LDAP": 389,
+    "SMB": 445,
+    "Syslog": 514,
+    "LDAPS": 636,
+    "IMAPS": 993,
+    "POP3S": 995,
+    "RDP": 3389,
+    "MySQL": 3306,
+    "PostgreSQL": 5432,
+    "MongoDB": 27017,
+    "Redis": 6379,
+    "Elasticsearch": 9200,
+    "Kibana": 5601,
+    "RabbitMQ": 5672,
+    "Kafka": 9092,
+    "Docker API": 2375,
+    "Docker Swarm": 2377,
+    "Prometheus": 9090,
+    "Grafana": 3000,
+    "InfluxDB": 8086,
+    "Consul": 8500,
+    "Etcd": 2379,
+    "Zookeeper": 2181,
+    "Vault": 8200,
+    "Jenkins": 8080,
+    "SonarQube": 9000,
+}
+def main():
+    if not len(sys.argv) > 1:
+        print("please provide a input")
+    
+    input = sys.argv[1]
+    port_for_input = default_ports.get(input.upper())
+    if port_for_input:
+        print(f"{input} is running on port {port_for_input}")
+    else:
+        print(f"idk")
+
+
+if __name__ == "__main__":
+    main()
