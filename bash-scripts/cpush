@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Check if an argument is provided
+if [ -z "$1" ]; then
+  echo "Usage: $0 <commit_message>"
+  exit 1
+fi
+
+commit_message="$1"
+
+# Commit with the provided message
+git commit -m "$commit_message"
+
+# Push to the main branch
+git push origin main

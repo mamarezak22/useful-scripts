@@ -1,0 +1,42 @@
+#!/bin/python3
+import secrets
+import string
+
+def generate_secure_password(length):
+    if length is None:
+        length = 8
+
+    if length < 4:
+        raise ValueError("Password must be at least 4 characters long.")
+
+    # categories
+    lower = string.ascii_lowercase
+    upper = string.ascii_uppercase
+    digits = string.digits
+    symbols = string.punctuation
+
+    # ensure at least one of each category
+    password = [
+        secrets.choice(lower),
+        secrets.choice(upper),
+        secrets.choice(digits),
+        secrets.choice(symbols)
+    ]
+
+    # fill the rest
+    all_chars = lower + upper + digits + symbols
+    password += [secrets.choice(all_chars) for _ in range(length - 4)]
+
+    # shuffle
+    secrets.SystemRandom().shuffle(password)
+
+    return "".join(password)
+
+# Example usage
+length = (input("Enter password length: "))
+if length:
+    length = int(length)
+else:
+    length = None
+
+print("Generated secure password:", generate_secure_password(length))
